@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#060412">
+  <title>A little surprise</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0620'/%3E%3Cpath d='M32 10l4.8 15.2L52 30l-15.2 4.8L32 50l-4.8-15.2L12 30l15.2-4.8z' fill='%23ffd88a'/%3E%3C/svg%3E"
+  >
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="sky-canvas" aria-label="Interactive birthday drone light show"></canvas>
+
+  <!-- Start overlay -->
+  <div id="start-screen" class="overlay-screen" role="dialog" aria-modal="true" aria-labelledby="start-heading">
+    <div class="start-inner">
+      <p id="start-heading" class="start-title">Something for you...</p>
+      <p id="start-sub" class="start-sub">Turn brightness up, find a quiet second.</p>
+      <button id="start-btn" type="button" class="primary-btn">Tap to begin</button>
+      <div id="error-box" class="error-box hidden" role="alert"></div>
+    </div>
+  </div>
+
+  <!-- Top floating mute button (visible only when music loaded) -->
+  <div class="hud-top-right">
+    <button id="top-mute-btn" type="button" class="icon-btn hidden" aria-label="Mute background music" aria-pressed="false">
+      <span class="mute-label">Sound on</span>
+    </button>
+  </div>
+
+  <!-- Social-reel style captions -->
+  <header id="caption-box" class="caption-box" aria-live="polite" aria-atomic="true">
+    <h1 id="caption-main" class="caption-main"></h1>
+    <p id="caption-sub" class="caption-sub"></p>
+  </header>
+
+  <!-- Glassy birthday message card -->
+  <section id="finale-card" class="finale-card hidden" aria-live="polite" aria-label="Birthday message">
+    <h2 id="finale-heading" class="finale-heading"></h2>
+    <p id="finale-message" class="finale-message"></p>
+    <p id="finale-sign" class="finale-sign"></p>
+    <div id="finale-actions" class="finale-actions hidden">
+      <button id="replay-btn" type="button" class="secondary-btn">Replay</button>
+      <button id="finale-mute-btn" type="button" class="secondary-btn hidden" aria-pressed="false">Mute</button>
+    </div>
+    <p id="wish-hint" class="wish-hint hidden">Tap anywhere on the sky to make a wish</p>
+  </section>
+
+  <!-- Debug toolbar (shown only with ?debug=1) -->
+  <aside id="debug-panel" class="debug-panel hidden" aria-label="Debug controls">
+    <div id="debug-stats" class="debug-stats">FPS: -- | Dots: -- | t=0.0s</div>
+    <div class="debug-buttons">
+      <button type="button" data-jump="0">Stream</button>
+      <button type="button" data-jump="4.3">Sphere</button>
+      <button type="button" data-jump="9.3">Swirl</button>
+      <button type="button" data-jump="14.5">Portrait</button>
+      <button type="button" data-jump="21.5">Name+HB</button>
+      <button type="button" data-jump="28.0">Finale</button>
+      <button type="button" id="debug-photo-toggle">Photo: Off</button>
+    </div>
+  </aside>
+
+  <!-- Optional embedded photo data so opening index.html via file:// works directly -->
+  <script src="assets/photo-data.js"></script>
+  <script defer src="js/sky.js"></script>
+  <script defer src="js/photoSampler.js"></script>
+  <script defer src="js/textSampler.js"></script>
+  <script defer src="js/particles.js"></script>
+  <script defer src="js/fireworks.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
